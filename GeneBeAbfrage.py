@@ -62,7 +62,7 @@ def run_genebe_abfrage(vcf_path, output_path, username, api_key,
         def isatty(self):
             return False  # verhindert Steuerzeichen von tqdm
 
-    # ── Streams umleiten (nur im GUI-Modus) ──
+    # Terminalausgaben -> Streams umleiten (nur im GUI-Modus)
     original_stdout = sys.stdout
     original_stderr = sys.stderr
     if output_queue is not None:
@@ -71,7 +71,6 @@ def run_genebe_abfrage(vcf_path, output_path, username, api_key,
         sys.stderr = qw
 
     try:
-        # ======== BISHERIGER CODE (unverändert) ========
 
         # ── Hilfsfunktionen ──
 
