@@ -399,6 +399,16 @@ class PipelineGUI:
                 break
         self.after_id = self.root.after(100, self.process_queue)
 
+    def _flush_queue(self):
+        """Letztes Mal die Queue leeren, bevor der Polling-Loop beendet wird."""
+        while not self.output_queue.empty():
+            try:
+                line = self.output_queue.get_nowait()
+                self.output_text.insert(tk.END, line)
+                self.output_text.see(tk.END)
+            except queue.Empty:
+                break
+
     def _run(self, vcf, genebe, kompl, final, username, api_key):
         try:
             result = run_pipeline_streaming(
@@ -422,6 +432,8 @@ class PipelineGUI:
         if self.after_id:
             self.root.after_cancel(self.after_id)
             self.after_id = None
+            # Queue ein letztes Mal leeren, um die letzten Zeilen des Worker-Threads anzuzeigen
+            self._flush_queue()
 
         self.status_label.config(text=msg)
         self.start_btn.config(state='normal')
