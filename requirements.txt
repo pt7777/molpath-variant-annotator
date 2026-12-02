@@ -1,0 +1,7 @@
+# Versions used during development. Tkinter is part of Python (on Linux: package python3-tk).
+pandas>=2.3.3
+numpy>=1.26.4
+openpyxl>=3.1.5
+requests>=2.33.1
+genebe>=0.2.10
+python-dotenv>=1.2.2

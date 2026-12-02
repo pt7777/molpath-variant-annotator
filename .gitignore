@@ -1,0 +1,16 @@
+# GeneBe account (written by the GUI)
+.env
+
+# Data files: never commit patient or sample data
+*.xlsx
+*.xls
+*.vcf*
+~$*
+out/
+
+# Python
+__pycache__/
+venv/
+.venv/
+build/
+dist/
