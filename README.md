@@ -14,7 +14,7 @@ Annotates NGS variants with data from the [GeneBe](https://genebe.net) API, merg
 
 The GUI (`Annotation_GUI.py`) runs steps 1 and 2 together and step 3 on its own. The user interface and the log messages are in German.
 
-![The GUI with example file paths](docs/gui.png)
+<img src="docs/gui.png" alt="The GUI with example file paths" width="480">
 
 The ACMG classification comes from GeneBe. This tool does not classify variants itself.
 
